@@ -23,7 +23,7 @@ The main components are:
 For more details about the corresponding hardware components refer to [NES reference guide][nesdev]. 
 
 ### Bus
-This is a central component that coordinates operation of all the other components. All components keep track of the Bus and Bus keeps track of all the components thus forming a star-like dependency structure as shown on the diagram below:  
+This is a central component that coordinates operation of all the other components (this means that all memory read and write requests go through the bus, which decides how to fulfill them). All components keep track of the Bus and Bus keeps track of all the components thus forming a star-like dependency structure as shown on the diagram below:  
 [![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVERcbkEoKEJ1cykpXG5CKChDUFUpKVxuQygoUFBVKSlcbkQoKEFQVSkpXG5FKChJbnB1dCkpXG5GKChDYXJ0cmlkZ2UpKVxuRyhNYXBwZXIpXG5CIC0tLSBBXG5DIC0tLSBBXG5EIC0tLSBBXG5FIC0tLSBBXG5GIC0tLSBBXG5GIC0tPiBHXG4iLCJtZXJtYWlkIjp7InRoZW1lIjoiZGVmYXVsdCJ9LCJ1cGRhdGVFZGl0b3IiOmZhbHNlfQ)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggVERcbkEoKEJ1cykpXG5CKChDUFUpKVxuQygoUFBVKSlcbkQoKEFQVSkpXG5FKChJbnB1dCkpXG5GKChDYXJ0cmlkZ2UpKVxuRyhNYXBwZXIpXG5CIC0tLSBBXG5DIC0tLSBBXG5EIC0tLSBBXG5FIC0tLSBBXG5GIC0tLSBBXG5GIC0tPiBHXG4iLCJtZXJtYWlkIjp7InRoZW1lIjoiZGVmYXVsdCJ9LCJ1cGRhdGVFZGl0b3IiOmZhbHNlfQ)
 
 The two functions of the Bus are as follows:
@@ -31,7 +31,7 @@ The two functions of the Bus are as follows:
 - propagate system-wide events such as timer clock ticks.
 
 ### CPU
-Emulates [MOS 6502 CPU](https://en.wikipedia.org/wiki/MOS_Technology_6502) operation. Uses huge jump table to emulate opcode operation. Every operation implementing routine is a template parametrized with operand fetching routine; operand fetching routines defined for every supported addressing mode. All combinations of operation / addressing mode are listed in a jump table. This approach reduces the amount of boilerplate code and increases its stability.
+Emulates [MOS 6502 CPU](https://en.wikipedia.org/wiki/MOS_Technology_6502) operation. Uses huge jump table to emulate opcode operation. Every operation implementing routine is a template parametrized with operand fetching routine; operand fetching routines defined for every supported addressing mode. All combinations of operation / addressing mode routines are listed in a jump table. A NES opcode fetched from the ROM is an index to the jump table. This approach reduces the amount of boilerplate code and increases its stability.
 
 ### PPU
 Uses line-by-line rendering. Each line rendering is accompanied with CPU execution which provides for better emulation of the real hardware. PPU "renders" to a 256x240 pixels color buffer which is passed to a [rendering backend](#rendering-backend) for the actual drawing on the screen.
