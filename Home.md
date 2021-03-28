@@ -31,7 +31,7 @@ The two functions of the Bus are as follows:
 - propagate system-wide events such as timer clock ticks.
 
 ### CPU
-Emulates [MOS 6502 CPU](https://en.wikipedia.org/wiki/MOS_Technology_6502) operation. Uses huge jump table to emulate opcode operation. Every operation implementing routine is a template parametrized with operand fetching routine; operand fetching routines defined for every supported addressing mode. All combinations of operation / addressing mode routines are listed in a jump table. A NES opcode fetched from the ROM is an index to the jump table. This approach reduces the amount of boilerplate code and increases its stability.
+Emulates [MOS 6502 CPU](https://en.wikipedia.org/wiki/MOS_Technology_6502) operation. Uses jump table to emulate opcode operation. Every operation implementing routine is a template parametrized with operand fetching routine; operand fetching routines defined for every supported addressing mode. All combinations of operation / addressing mode routines are listed in a jump table. A NES opcode fetched from the ROM is an index to the jump table. This approach reduces the amount of boilerplate code and increases its stability.
 
 ### PPU
 Uses line-by-line rendering. Each line rendering is accompanied with CPU execution which provides for better emulation of the real hardware. PPU "renders" to a 256x240 pixels color buffer which is passed to a [rendering backend](#rendering-backend) for the actual drawing on the screen.
@@ -43,7 +43,7 @@ A delegate responsible for rendering of color buffer containing [[NES color data
 Not implemented yet. Will be using front/back end approach the same way PPU does.
 
 ### Input module
-Very simple componen; currently supports gamepad with turbo buttons and light gun.
+Very simple component; currently supports gamepad with turbo buttons and light gun.
 The actual input signal dispatch is delegated to the user code which has to call the
 corresponding API functions. In current GUI implementation gamepad buttons are associated
 with the keyboard and light gun is not used.
